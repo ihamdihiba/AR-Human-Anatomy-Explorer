@@ -1,0 +1,48 @@
+
+ORGAN: brain
+Brainstem
+Cerebrum
+Corpus_Callosum
+Left_Cerebellum_Hemisphere
+Object_5.005
+Right_Cerebellum_Hemispheret
+
+ORGAN: heart
+Aorta
+Left_Ventricle
+Pulmonary_Artery
+Right Pulmonary Artery
+Right_Atrium_and_Vena_Cava
+Right_Ventricle
+
+ORGAN: intestines
+Large_Intestine
+Small_Intestine
+
+ORGAN: liver
+Gallbladder
+Hepatic_Artery
+Inferior_Vena_Cava
+Liver
+Portal_Vein
+
+ORGAN: lungs
+Larynx
+Main_Bronchi
+Thyroid_Gland
+Trachea
+Left_Lung
+Right_Lung
+
+ORGAN: spleen
+Splenic_Vein
+Splenic_Artery
+Spleen
+
+ORGAN: stomach
+Anterior_Serosa_Flap
+Duodenum
+Esophagus
+Muscularis_Layer
+Serosa_Outer_Layer
+Stomach_Interior
