@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 using System;
 using System.Collections.Generic;
@@ -23,6 +24,12 @@ public class DescriptionManager : MonoBehaviour
     public TMP_Text titleText;
     public TMP_Text descriptionText;
 
+    public OllamaManager ollamaManager;
+    public Button explainAIButton;
+
+    private string currentPart;
+    private int requestVersion;
+
     private Dictionary<string, string> descriptions =
         new Dictionary<string, string>(
             StringComparer.OrdinalIgnoreCase);
@@ -30,6 +37,11 @@ public class DescriptionManager : MonoBehaviour
     void Awake()
     {
         HideDescription();
+
+        if (explainAIButton != null)
+        {
+            explainAIButton.onClick.AddListener(ExplainWithAI);
+        }
 
         TextAsset jsonFile =
             Resources.Load<TextAsset>("descriptions");
@@ -67,18 +79,14 @@ public class DescriptionManager : MonoBehaviour
 
     public void ShowDescription(string partName)
     {
-        if (descriptionPanel == null ||
-            titleText == null ||
-            descriptionText == null)
-            return;
+        requestVersion++;
+        currentPart = CleanName(partName);
 
-        string cleanName = CleanName(partName);
-
-        titleText.text = cleanName.Replace(
+        titleText.text = currentPart.Replace(
             "Hemispheret", "Hemisphere");
 
         if (descriptions.TryGetValue(
-            cleanName, out string result))
+            currentPart, out string result))
         {
             descriptionText.text = result;
         }
@@ -89,13 +97,61 @@ public class DescriptionManager : MonoBehaviour
         }
 
         descriptionPanel.SetActive(true);
+
+        if (explainAIButton != null)
+            explainAIButton.interactable = true;
+    }
+
+    public void ExplainWithAI()
+    {
+        if (ollamaManager == null ||
+            string.IsNullOrEmpty(currentPart))
+            return;
+
+        int version = ++requestVersion;
+        string previousText = descriptionText.text;
+
+        descriptionText.text = "AI is generating...";
+
+        explainAIButton.interactable = false;
+
+        StartCoroutine(
+            ollamaManager.GenerateDescription(
+                currentPart,
+                result =>
+                {
+                    if (version != requestVersion)
+                        return;
+
+                    if (string.IsNullOrWhiteSpace(result))
+                    {
+                        descriptionText.text = previousText;
+                        Debug.LogWarning("AI unavailable.");
+                    }
+                    else
+                    {
+                        descriptionText.text =
+                            "AI-generated:\n" + result;
+                    }
+
+                    explainAIButton.interactable = true;
+                }
+            )
+        );
     }
 
     public void HideDescription()
     {
+        requestVersion++;
+
         if (descriptionPanel != null)
-        {
             descriptionPanel.SetActive(false);
-        }
+    }
+
+    [ContextMenu("Test Brainstem")]
+    public void TestBrainstem()
+    {
+        if (Application.isPlaying)
+            ShowDescription("Brainstem");
     }
 }
