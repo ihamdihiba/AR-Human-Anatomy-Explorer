@@ -33,7 +33,19 @@ public class DescriptionManager : MonoBehaviour
     private Dictionary<string, string> descriptions =
         new Dictionary<string, string>(
             StringComparer.OrdinalIgnoreCase);
+private void OnEnable()
+{
+    OrganPartSelector.PartSelected += ShowDescription;
+    OrganPartSelector.SelectionCleared += HideDescription;
+    OrganSpawnManager.OrganCleared += HideDescription;
+}
 
+private void OnDisable()
+{
+    OrganPartSelector.PartSelected -= ShowDescription;
+    OrganPartSelector.SelectionCleared -= HideDescription;
+    OrganSpawnManager.OrganCleared -= HideDescription;
+}
     void Awake()
     {
         HideDescription();
