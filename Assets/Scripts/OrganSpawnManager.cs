@@ -98,7 +98,13 @@ public class OrganSpawnManager : MonoBehaviour
         ActiveOrgan = Instantiate(prefab, pos, rot);
         ActiveOrganName = name;
         FitToSize(ActiveOrgan, targetSizeMeters);
-        OrganSpawned?.Invoke(ActiveOrgan, name);
+
+if (ActiveOrgan.GetComponentInChildren<OrganPartSelector>(true) == null)
+{
+    ActiveOrgan.AddComponent<OrganPartSelector>();
+}
+
+OrganSpawned?.Invoke(ActiveOrgan, name);
     }
 
     private void FitToSize(GameObject go, float target)
