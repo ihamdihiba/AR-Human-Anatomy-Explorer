@@ -19,8 +19,9 @@ public class OrganSpawnManager : MonoBehaviour
     [Header("Behaviour")]
     [Tooltip("ON: organ spawns as soon as the marker is locked. OFF: waits for HandleIndexPoint().")]
     [SerializeField] private bool autoSpawnOnLock = true;
-    [SerializeField] private float targetSizeMeters = 0.12f;
-    [SerializeField] private float heightAboveMarker = 0.05f;
+    [SerializeField] private float targetSizeMeters = 0.25f;
+    [SerializeField] private float heightAboveMarker = 0.12f;
+    [SerializeField] private float positionSmoothSpeed = 10f;
 
     [Header("Optional marker highlight (a Quad prefab with a transparent material)")]
     [SerializeField] private GameObject highlightPrefab;
@@ -72,7 +73,12 @@ public class OrganSpawnManager : MonoBehaviour
         }
         else if (img == anchorImage)
         {
-            ActiveOrgan.transform.position = img.transform.position + img.transform.up * heightAboveMarker;
+            Vector3 targetPos = img.transform.position + img.transform.up * heightAboveMarker;
+            ActiveOrgan.transform.position = Vector3.Lerp(
+                ActiveOrgan.transform.position,
+                targetPos,
+                Time.deltaTime * positionSmoothSpeed
+            );
         }
     }
 
@@ -99,12 +105,12 @@ public class OrganSpawnManager : MonoBehaviour
         ActiveOrganName = name;
         FitToSize(ActiveOrgan, targetSizeMeters);
 
-if (ActiveOrgan.GetComponentInChildren<OrganPartSelector>(true) == null)
-{
-    ActiveOrgan.AddComponent<OrganPartSelector>();
-}
+        if (ActiveOrgan.GetComponentInChildren<OrganPartSelector>(true) == null)
+        {
+            ActiveOrgan.AddComponent<OrganPartSelector>();
+        }
 
-OrganSpawned?.Invoke(ActiveOrgan, name);
+        OrganSpawned?.Invoke(ActiveOrgan, name);
     }
 
     private void FitToSize(GameObject go, float target)
