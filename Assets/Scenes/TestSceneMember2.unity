@@ -5651,6 +5651,7 @@ GameObject:
   - component: {fileID: 1385844235}
   - component: {fileID: 1385844234}
   - component: {fileID: 1385844238}
+  - component: {fileID: 1385844239}
   m_Layer: 0
   m_Name: HandTracking
   m_TagString: Untagged
@@ -5724,12 +5725,28 @@ MonoBehaviour:
     stableFrames: 3
     extendedRatio: 1.15
     curledRatio: 1.05
-    transitionWindow: 1
+    transitionWindow: 3.47
     pointDwell: 0.6
     pointRadius: 0.04
     rotateDeadzone: 3
     lostHandGrace: 0.4
-  enableDebugInput: 1
+  enableDebugInput: 0
+--- !u!114 &1385844239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385844233}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ade98a778b8d444a504c56785fa10a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GestureBridge
+  tracker: {fileID: 1385844238}
+  spawnManager: {fileID: 441908928}
+  rotateSensitivity: 0.5
+  addMissingComponents: 1
 --- !u!1 &1394352680
 GameObject:
   m_ObjectHideFlags: 0
