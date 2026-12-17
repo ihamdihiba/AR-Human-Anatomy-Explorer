@@ -119,6 +119,114 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &11766403
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 11766407}
+  - component: {fileID: 11766406}
+  - component: {fileID: 11766405}
+  - component: {fileID: 11766404}
+  - component: {fileID: 11766408}
+  m_Layer: 0
+  m_Name: HandTracking
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &11766404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11766403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cba584bf9a7dab469ce98be215e532d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandGestureTracker
+  settings:
+    stableFrames: 3
+    extendedRatio: 1.15
+    curledRatio: 1.05
+    transitionWindow: 1
+    pointDwell: 0.6
+    pointRadius: 0.04
+    rotateDeadzone: 3
+    lostHandGrace: 0.4
+  enableDebugInput: 1
+--- !u!114 &11766405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11766403}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb836e2c1edc66843ab63eea11dc08da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GestureDebugListener
+  tracker: {fileID: 11766404}
+  testObject: {fileID: 0}
+  rotateSpeed: 0.25
+--- !u!114 &11766406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11766403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48223f8d5e1a90947b30a4d5e5ab890a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MediaPipeHandSource
+  tracker: {fileID: 11766404}
+  cameraManager: {fileID: 331264289}
+  modelFile: hand_landmarker.bytes
+  detectionsPerSecond: 15
+  inputLongSide: 480
+  extraRotation: 0
+  useWebcamInEditor: 1
+  drawLandmarks: 1
+--- !u!4 &11766407
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11766403}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: -0, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &11766408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11766403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ade98a778b8d444a504c56785fa10a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GestureBridge
+  tracker: {fileID: 11766404}
+  spawnManager: {fileID: 441908928}
+  rotateSensitivity: 0.5
+  addMissingComponents: 1
 --- !u!1 &13440480
 GameObject:
   m_ObjectHideFlags: 0
@@ -1355,6 +1463,17 @@ MonoBehaviour:
   m_SerializedLibrary: {fileID: 11400000, guid: 07b94350ed4bcda4f815600b40c27661, type: 2}
   m_MaxNumberOfMovingImages: 1
   m_TrackedImagePrefab: {fileID: 0}
+--- !u!114 &331264289 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2512387469002778329, guid: 48cb3fb68c91eb94999fd99957eb0cae, type: 3}
+  m_PrefabInstance: {fileID: 331264285}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4966719baa26e4b0e8231a24d9bd491a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &332374253
 GameObject:
   m_ObjectHideFlags: 0
@@ -1721,8 +1840,8 @@ MonoBehaviour:
   - imageName: stomach
     prefab: {fileID: 8171613212536664787, guid: bcb5f83f3d09e074eab98da767d13d1f, type: 3}
   autoSpawnOnLock: 1
-  targetSizeMeters: 0.25
-  heightAboveMarker: 0.12
+  targetSizeMeters: 0.12
+  heightAboveMarker: 0.05
   positionSmoothSpeed: 10
   highlightPrefab: {fileID: 0}
   debugOrganName: heart
@@ -9435,3 +9554,4 @@ SceneRoots:
   - {fileID: 2099970469}
   - {fileID: 331264285}
   - {fileID: 441908929}
+  - {fileID: 11766407}
