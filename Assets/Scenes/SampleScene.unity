@@ -1840,8 +1840,8 @@ MonoBehaviour:
   - imageName: stomach
     prefab: {fileID: 8171613212536664787, guid: bcb5f83f3d09e074eab98da767d13d1f, type: 3}
   autoSpawnOnLock: 1
-  targetSizeMeters: 0.12
-  heightAboveMarker: 0.05
+  targetSizeMeters: 0.25
+  heightAboveMarker: 0.12
   positionSmoothSpeed: 10
   highlightPrefab: {fileID: 0}
   debugOrganName: heart
