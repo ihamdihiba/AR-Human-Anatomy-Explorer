@@ -7465,7 +7465,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64713956e640b4546b77fb79b946a543, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OllamaManager
-  apiUrl: http://localhost:11434/api/generate
+  apiUrl: http://192.168.137.1:11434/api/generate
   model: qwen2.5:1.5b
 --- !u!1 &1905935980
 GameObject:
